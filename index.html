@@ -71,11 +71,13 @@ p,li{font-size:clamp(15px,2vw,22px);line-height:1.55}
   <h2>🌟 Giới thiệu thành viên Nhóm 2 🌟</h2>
   <p>(Bấm vào tên để chỉnh sửa trực tiếp)</p>
   <div class="grid g2" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
-    <div class="card mem"><div class="av">👤</div><b contenteditable>Họ và tên 1</b><p contenteditable>Vai trò: Nhóm trưởng</p></div>
-    <div class="card mem"><div class="av">👤</div><b contenteditable>Họ và tên 2</b><p contenteditable>Vai trò: Thuyết trình</p></div>
-    <div class="card mem"><div class="av">👤</div><b contenteditable>Họ và tên 3</b><p contenteditable>Vai trò: Nội dung</p></div>
-    <div class="card mem"><div class="av">👤</div><b contenteditable>Họ và tên 4</b><p contenteditable>Vai trò: Thiết kế</p></div>
-    <div class="card mem"><div class="av">👤</div><b contenteditable>Họ và tên 5</b><p contenteditable>Vai trò: Trò chơi</p></div>
+    <div class="card mem"><div class="av">👤</div><b contenteditable>Bảo Trân</b><p contenteditable>Vai trò: Nhóm trưởng</p></div>
+    <div class="card mem"><div class="av">👤</div><b contenteditable>Hữu Khoa</b><p contenteditable>Vai trò: Thuyết trình</p></div>
+    <div class="card mem"><div class="av">👤</div><b contenteditable>Gia Huy</b><p contenteditable>Vai trò: Trò chơi</p></div>
+    <div class="card mem"><div class="av">👤</div><b contenteditable>Thế Khang</b><p contenteditable>Vai trò: Trò chơi</p></div>
+    <div class="card mem"><div class="av">👤</div><b contenteditable>Thanh Nguyên</b><p contenteditable>Vai trò: Chỉnh sửa</p></div>
+    <div class="card mem"><div class="av">👤</div><b contenteditable>Nhật Huy</b><p contenteditable>Vai trò: Nội dung</p></div>
+    <div class="card mem"><div class="av">👤</div><b contenteditable>Quang Vinh</b><p contenteditable>Vai trò: Nội dung</p></div>
   </div>
 </section>
 
@@ -167,7 +169,7 @@ p,li{font-size:clamp(15px,2vw,22px);line-height:1.55}
   <div class="drop" contenteditable>✎ Chừa trống: bấm vào đây để gõ lời cảm ơn / lời chúc riêng (hoặc ghép ảnh nhóm vào slide này)</div>
 </section>
 
-<div class="nav"><button id="pv">◀ Trước</button><span id="pg" class="sc"></span><button id="nx">Sau ▶</button></div>
+<div class="nav"><button id="pv">◀ Trước</button><span id="pg" class="sc"></span><button id="nx">Sau ▶</button><button id="fs">⛶ Toàn màn hình</button></div>
 
 <script>
 const S=[...document.querySelectorAll('.slide')];let cur=0;
@@ -176,6 +178,14 @@ document.getElementById('pg').textContent=(cur+1)+' / '+S.length;document.getEle
 pv.onclick=()=>go(cur-1);nx.onclick=()=>go(cur+1);
 document.addEventListener('keydown',e=>{if(e.target.isContentEditable)return;if(['ArrowRight',' ','PageDown'].includes(e.key))go(cur+1);if(['ArrowLeft','PageUp'].includes(e.key))go(cur-1)});
 go(0);
+const fsb=document.getElementById('fs'),de=document.documentElement;
+function fsOn(){return document.fullscreenElement||document.webkitFullscreenElement}
+function fsToggle(){try{if(fsOn()){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else{(de.requestFullscreen||de.webkitRequestFullscreen).call(de)}}catch(e){}}
+function fsLabel(){fsb.textContent=fsOn()?'⤢ Thu nhỏ':'⛶ Toàn màn hình'}
+fsb.onclick=fsToggle;
+['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,fsLabel));
+if(!(de.requestFullscreen||de.webkitRequestFullscreen))fsb.style.display='none';
+document.addEventListener('keydown',e=>{if(e.target.isContentEditable)return;if(e.key==='f'||e.key==='F')fsToggle()});
 for(let i=0;i<18;i++){const e=document.createElement('div');e.className='spark';e.textContent='✦';e.style.left=Math.random()*100+'vw';e.style.fontSize=(8+Math.random()*14)+'px';e.style.animationDuration=(8+Math.random()*10)+'s';e.style.animationDelay=(-Math.random()*12)+'s';document.body.appendChild(e)}
 
 function quiz(el,data){let i=0,sc=0;
