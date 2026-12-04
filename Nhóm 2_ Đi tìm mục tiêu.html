@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nhóm 2: Đi tìm mục tiêu</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#ffd966;--gold2:#d9a21b;--navy:#1a0a05;--wine:#8a0f1a;--ink:#fff3d6;--card:rgba(35,10,5,.72);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--navy);color:var(--ink);font-family:'Be Vietnam Pro',system-ui,sans-serif}
+body{background:radial-gradient(ellipse at 50% 35%,#6b3a0a 0%,#2a1206 45%,#0d0503 100%)}
+.frame{position:fixed;inset:10px;border:3px double var(--gold2);border-radius:14px;pointer-events:none;z-index:5;box-shadow:inset 0 0 40px rgba(245,210,122,.12)}
+.slide{display:none;z-index:2;position:absolute;inset:0 0 56px;padding:34px clamp(22px,6vw,90px);flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow-y:auto;animation:in .5s}
+.slide.active{display:flex}
+@keyframes in{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+h1,h2{font-family:'Playfair Display',Georgia,serif;margin:.2em 0;color:var(--gold);letter-spacing:.5px}
+h1{font-size:clamp(30px,6vw,64px);font-weight:900;text-shadow:0 3px 18px rgba(245,210,122,.4)}
+h2{font-size:clamp(24px,4vw,42px)}
+p,li{font-size:clamp(15px,2vw,22px);line-height:1.55}
+.crown{font-size:clamp(40px,7vw,76px);filter:drop-shadow(0 0 14px gold)}
+.ribbon{background:linear-gradient(90deg,transparent,var(--wine),var(--wine),transparent);border-top:2px solid var(--gold2);border-bottom:2px solid var(--gold2);padding:8px 50px;margin:10px 0;color:var(--gold);letter-spacing:3px;font-size:clamp(12px,1.8vw,18px);text-transform:uppercase}
+.grid{display:grid;gap:14px;width:100%;max-width:1000px;margin-top:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1.5px solid var(--gold2);border-radius:14px;padding:16px;text-align:left}
+.card b{color:var(--gold)}
+.card .big{font-size:34px}
+.card p{margin:.3em 0;font-size:clamp(14px,1.7vw,19px)}
+.q1{border-color:#ff7a7a}.q2{border-color:#7adf9b}.q3{border-color:#ffd37a}.q4{border-color:#9bb4ff}
+.tag{display:inline-block;background:var(--gold2);color:#1a1200;border-radius:99px;padding:2px 12px;font-weight:600;font-size:13px}
+.opt,.btn{display:block;width:100%;margin:8px 0;padding:11px 16px;border-radius:10px;border:1.5px solid var(--gold2);background:rgba(35,10,5,.8);color:var(--ink);font:inherit;font-size:clamp(14px,1.8vw,19px);text-align:left;cursor:pointer;transition:.2s}
+.opt:hover:not(:disabled){background:rgba(245,210,122,.18)}
+.opt.ok{background:#1d6b3a;border-color:#7adf9b}.opt.no{background:#7a1f2b;border-color:#ff7a7a}
+.btn{width:auto;display:inline-block;background:linear-gradient(180deg,var(--gold),var(--gold2));color:#1a1200;font-weight:600;text-align:center}
+.box{width:100%;max-width:820px;text-align:left}
+.why{margin-top:8px;color:var(--gold);font-size:clamp(14px,1.7vw,18px);min-height:1.5em}
+.sc{color:var(--gold);font-weight:600}
+.mem{text-align:center}.mem .av{width:80px;height:80px;border-radius:50%;margin:0 auto 8px;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:34px;background:var(--navy)}
+[contenteditable]{outline:none}[contenteditable]:focus{background:rgba(245,210,122,.15);border-radius:6px}
+.drop{width:100%;max-width:700px;min-height:130px;border:2px dashed var(--gold2);border-radius:14px;display:flex;align-items:center;justify-content:center;color:#d8c58f;margin-top:14px;padding:12px}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;justify-content:center;align-items:center;gap:18px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(0deg,#0d0503,transparent)}
+.nav button{background:var(--wine);color:var(--gold);border:1.5px solid var(--gold2);border-radius:99px;padding:7px 20px;font:inherit;cursor:pointer}
+#bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--gold2),var(--gold));z-index:10;transition:.3s}
+.spark{position:fixed;top:-20px;color:var(--gold);opacity:.7;pointer-events:none;animation:fall linear infinite;z-index:1}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.hall{position:fixed;inset:0;z-index:0;overflow:hidden;opacity:.7;pointer-events:none}
+.hall i{position:absolute;display:block}
+.truss{top:0;left:0;right:0;height:9%;background:radial-gradient(circle,#fff0b8 0 3px,transparent 4px) 0 70%/46px 16px repeat-x,linear-gradient(#000,rgba(255,190,60,.35));border-bottom:3px solid var(--gold);box-shadow:0 4px 22px var(--gold2)}
+.p{top:24%;bottom:30%;width:6.5%;border:2px solid var(--gold);background:repeating-linear-gradient(45deg,rgba(255,200,80,.35) 0 5px,transparent 5px 11px),repeating-linear-gradient(-45deg,rgba(255,200,80,.35) 0 5px,transparent 5px 11px),rgba(255,160,30,.2);box-shadow:0 0 26px rgba(255,190,60,.5),inset 0 0 18px rgba(255,210,100,.4)}
+.p.l{left:2.5%}.p.r{right:2.5%}
+.car{left:0;right:0;bottom:0;height:34%;background:linear-gradient(#6e0c12,#c4161f);clip-path:polygon(26% 0,74% 0,100% 100%,0 100%)}
+.beam{left:0;right:0;bottom:0;height:62%;background:repeating-conic-gradient(from -62deg at 50% 100%,rgba(255,205,70,.75) 0 1.6deg,transparent 1.6deg 5deg);clip-path:polygon(50% 100%,0 0,100% 0);-webkit-mask-image:linear-gradient(to top,#000,transparent 90%);mask-image:linear-gradient(to top,#000,transparent 90%)}
+@media(max-width:700px){.p{display:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div><div class="frame"></div>
+<div class="hall"><i class="truss"></i><i class="p l"></i><i class="p r"></i><i class="car"></i><i class="beam"></i></div>
+
+<!-- 1 -->
+<section class="slide active">
+  <div class="crown">👑</div>
+  <div class="ribbon">Lễ khai mạc · Tập đoàn Thành Công</div>
+  <h1>NHÓM 2<br>ĐI TÌM MỤC TIÊU</h1>
+  <p>Mục tiêu rõ ràng – Thành công rộng mở</p>
+  <p style="color:var(--gold)">✦ Chào mừng quý vị đến với buổi chia sẻ ✦</p>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <h2>🌟 Giới thiệu thành viên Nhóm 2 🌟</h2>
+  <p>(Bấm vào tên để chỉnh sửa trực tiếp)</p>
+  <div class="grid g2" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
+    <div class="card mem"><div class="av">👤</div><b contenteditable>Họ và tên 1</b><p contenteditable>Vai trò: Nhóm trưởng</p></div>
+    <div class="card mem"><div class="av">👤</div><b contenteditable>Họ và tên 2</b><p contenteditable>Vai trò: Thuyết trình</p></div>
+    <div class="card mem"><div class="av">👤</div><b contenteditable>Họ và tên 3</b><p contenteditable>Vai trò: Nội dung</p></div>
+    <div class="card mem"><div class="av">👤</div><b contenteditable>Họ và tên 4</b><p contenteditable>Vai trò: Thiết kế</p></div>
+    <div class="card mem"><div class="av">👤</div><b contenteditable>Họ và tên 5</b><p contenteditable>Vai trò: Trò chơi</p></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <h2>📜 Nội dung cần làm rõ</h2>
+  <div class="grid box">
+    <div class="card"><span class="tag">Phần 1</span><p><b>Tại sao trước khi làm gì cũng cần có mục tiêu?</b></p></div>
+    <div class="card"><span class="tag">Phần 2</span><p><b>Cách phân loại mục tiêu công việc theo thứ tự ưu tiên</b> (sử dụng ma trận quản lý thời gian cơ bản)</p></div>
+    <div class="card"><span class="tag">Tương tác</span><p>🎮 Trò chơi tình huống · 🧩 Phân loại công việc · ✅ Trắc nghiệm ngắn</p></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <span class="tag">Phần 1</span>
+  <h2>Tại sao trước khi làm gì cũng cần có mục tiêu?</h2>
+  <div class="grid g2">
+    <div class="card"><div class="big">🧭</div><p><b>Có hướng đi rõ ràng.</b> Mục tiêu như la bàn: biết mình đi đâu, không lạc đường.</p></div>
+    <div class="card"><div class="big">⚡</div><p><b>Tạo động lực.</b> Biết mình làm vì điều gì giúp ta kiên trì khi gặp khó khăn.</p></div>
+    <div class="card"><div class="big">⏳</div><p><b>Tiết kiệm thời gian, công sức.</b> Tập trung vào việc đáng làm, tránh làm lan man.</p></div>
+    <div class="card"><div class="big">📏</div><p><b>Dễ đo lường, đánh giá.</b> Có mục tiêu mới biết mình đã tiến bộ đến đâu và cần điều chỉnh gì.</p></div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <span class="tag">🎮 Trò chơi 1 · Tình huống</span>
+  <h2>Hai bạn, một buổi chiều</h2>
+  <div class="box"><p>Chiều nay Nam và Lan đều có 3 tiếng rảnh. <b>Nam</b> nghĩ "học gì thì học" rồi mở sách, lướt điện thoại, lại mở sách. <b>Lan</b> đặt mục tiêu "hoàn thành 2 bài toán và ôn 20 từ vựng".</p>
+  <div id="g1"></div></div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <span class="tag">Phần 2</span>
+  <h2>Ma trận quản lý thời gian cơ bản</h2>
+  <p>Phân loại mục tiêu công việc theo thứ tự ưu tiên dựa trên hai tiêu chí: <b>mức độ quan trọng</b> và <b>mức độ khẩn cấp</b>.</p>
+  <div class="grid" style="grid-template-columns:70px 1fr 1fr;max-width:820px;gap:8px">
+    <div></div><b class="sc">KHẨN CẤP</b><b class="sc">KHÔNG KHẨN CẤP</b>
+    <b class="sc" style="align-self:center">QUAN TRỌNG</b>
+    <div class="card q1"><b>Ô 1</b><p>Quan trọng + Khẩn cấp</p></div>
+    <div class="card q2"><b>Ô 2</b><p>Quan trọng + Không khẩn cấp</p></div>
+    <b class="sc" style="align-self:center">KHÔNG QUAN TRỌNG</b>
+    <div class="card q3"><b>Ô 3</b><p>Không quan trọng + Khẩn cấp</p></div>
+    <div class="card q4"><b>Ô 4</b><p>Không quan trọng + Không khẩn cấp</p></div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <h2>Chi tiết 4 nhóm mục tiêu</h2>
+  <div class="grid g2">
+    <div class="card q1"><b>🔥 Quan trọng và khẩn cấp</b><p>Làm ngay, ưu tiên số 1.</p><p><i>Ví dụ: Ôn thi giữa kì ngày mai.</i></p></div>
+    <div class="card q2"><b>🌱 Quan trọng nhưng không khẩn cấp</b><p>Lên kế hoạch, làm đều đặn.</p><p><i>Ví dụ: Đọc sách, tập thể dục.</i></p></div>
+    <div class="card q3"><b>📱 Không quan trọng nhưng khẩn cấp</b><p>Làm nhanh gọn hoặc nhờ người khác.</p><p><i>Ví dụ: Trả lời tin nhắn nhóm lớp.</i></p></div>
+    <div class="card q4"><b>🎬 Không quan trọng, không khẩn cấp</b><p>Hạn chế hoặc bỏ qua.</p><p><i>Ví dụ: Lướt mạng xã hội giải trí vô độ.</i></p></div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <span class="tag">🧩 Trò chơi 2 · Phân loại</span>
+  <h2>Xếp công việc vào đúng ô</h2>
+  <div class="box"><p id="g2t" style="text-align:center"></p><div id="g2o"></div><div class="why" id="g2w"></div><p class="sc" id="g2s" style="text-align:center"></p></div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <span class="tag">✅ Trắc nghiệm ngắn</span>
+  <h2>Thử thách cuối</h2>
+  <div class="box"><div id="g3"></div></div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <h2>🏆 Tổng kết</h2>
+  <div class="grid box">
+    <div class="card"><p>✔ Trước khi làm gì cũng cần mục tiêu: <b>có hướng đi, có động lực, tiết kiệm thời gian, dễ đánh giá.</b></p></div>
+    <div class="card"><p>✔ Dùng <b>ma trận quản lý thời gian</b> để xếp ưu tiên: <b>Làm ngay → Lên kế hoạch → Làm nhanh/nhờ người → Hạn chế.</b></p></div>
+    <div class="card"><p>✔ Hãy bắt đầu bằng một mục tiêu nhỏ ngay hôm nay!</p></div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <div class="crown">🎉</div>
+  <h1>CẢM ƠN QUÝ VỊ ĐÃ LẮNG NGHE!</h1>
+  <div class="drop" contenteditable>✎ Chừa trống: bấm vào đây để gõ lời cảm ơn / lời chúc riêng (hoặc ghép ảnh nhóm vào slide này)</div>
+</section>
+
+<div class="nav"><button id="pv">◀ Trước</button><span id="pg" class="sc"></span><button id="nx">Sau ▶</button></div>
+
+<script>
+const S=[...document.querySelectorAll('.slide')];let cur=0;
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));S.forEach((s,i)=>s.classList.toggle('active',i===cur));
+document.getElementById('pg').textContent=(cur+1)+' / '+S.length;document.getElementById('bar').style.width=((cur+1)/S.length*100)+'%'}
+pv.onclick=()=>go(cur-1);nx.onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{if(e.target.isContentEditable)return;if(['ArrowRight',' ','PageDown'].includes(e.key))go(cur+1);if(['ArrowLeft','PageUp'].includes(e.key))go(cur-1)});
+go(0);
+for(let i=0;i<18;i++){const e=document.createElement('div');e.className='spark';e.textContent='✦';e.style.left=Math.random()*100+'vw';e.style.fontSize=(8+Math.random()*14)+'px';e.style.animationDuration=(8+Math.random()*10)+'s';e.style.animationDelay=(-Math.random()*12)+'s';document.body.appendChild(e)}
+
+function quiz(el,data){let i=0,sc=0;
+ function draw(){const d=data[i];el.innerHTML='<p><b>Câu '+(i+1)+'/'+data.length+':</b> '+d.q+'</p>'+d.o.map((t,k)=>'<button class="opt" data-k="'+k+'">'+'ABCD'[k]+'. '+t+'</button>').join('')+'<div class="why"></div><div style="text-align:center"><button class="btn" style="display:none">Tiếp ▶</button></div>';
+  const b=el.querySelectorAll('.opt'),nb=el.querySelector('.btn'),w=el.querySelector('.why');
+  b.forEach(x=>x.onclick=()=>{const k=+x.dataset.k;b.forEach(y=>y.disabled=true);b[d.a].classList.add('ok');if(k===d.a)sc++;else x.classList.add('no');
+   w.textContent=(k===d.a?'🎉 Chính xác! ':'💡 Chưa đúng. ')+d.w;nb.style.display='inline-block';nb.textContent=i<data.length-1?'Tiếp ▶':'Xem kết quả'});
+  nb.onclick=()=>{if(i<data.length-1){i++;draw()}else el.innerHTML='<h2 style="text-align:center">Kết quả: '+sc+'/'+data.length+' 👑</h2><p style="text-align:center">'+(sc===data.length?'Xuất sắc! Bạn là nhà chiến lược mục tiêu thực thụ.':'Cố lên, bạn đã nắm được ý chính rồi!')+'</p><div style="text-align:center"><button class="btn" id="rp">Chơi lại</button></div>',el.querySelector('#rp').onclick=()=>{i=0;sc=0;draw()}};}
+ draw()}
+
+quiz(document.getElementById('g1'),[
+ {q:'Cuối buổi chiều, ai có nhiều khả năng hoàn thành việc học hơn?',o:['Nam, vì học nhiều giờ liền','Lan, vì có mục tiêu cụ thể, đo lường được','Cả hai như nhau','Không ai cả'],a:1,w:'Mục tiêu rõ ràng giúp Lan tập trung, biết khi nào là xong.'},
+ {q:'Vì sao Nam dễ bị phân tán?',o:['Vì Nam lười','Vì không có mục tiêu nên không biết mình cần đạt gì','Vì sách quá khó','Vì thời gian quá ít'],a:1,w:'Không có đích đến thì rất dễ đi lan man.'}
+]);
+
+const T=[['Ôn thi giữa kì ngày mai',0,'Quan trọng và khẩn cấp: làm ngay.'],['Đọc sách, tập thể dục',1,'Quan trọng nhưng không khẩn cấp: lên kế hoạch, làm đều đặn.'],['Trả lời tin nhắn nhóm lớp',2,'Không quan trọng nhưng khẩn cấp: làm nhanh gọn.'],['Nộp bài tập hạn chót tối nay',0,'Quan trọng và khẩn cấp: ưu tiên hàng đầu.'],['Lướt mạng xã hội giải trí vô độ',3,'Không quan trọng, không khẩn cấp: nên hạn chế.']];
+const L=['Ô 1: Quan trọng + Khẩn cấp','Ô 2: Quan trọng + Không khẩn cấp','Ô 3: Không quan trọng + Khẩn cấp','Ô 4: Không quan trọng + Không khẩn cấp'];
+let ti=0,ts=0;
+function g2(){const o=g2o,t=g2t,w=g2w;w.textContent='';g2s.textContent='Điểm: '+ts+'/'+T.length;
+ if(ti>=T.length){t.innerHTML='<b>🏆 Hoàn thành! Bạn được '+ts+'/'+T.length+' điểm.</b>';o.innerHTML='<div style="text-align:center"><button class="btn" id="r2">Chơi lại</button></div>';r2.onclick=()=>{ti=0;ts=0;g2()};return}
+ t.innerHTML='Công việc: <b style="color:var(--gold);font-size:1.2em">'+T[ti][0]+'</b>';
+ o.innerHTML=L.map((x,k)=>'<button class="opt" data-k="'+k+'">'+x+'</button>').join('');
+ const b=o.querySelectorAll('.opt');
+ b.forEach(x=>x.onclick=()=>{const k=+x.dataset.k;b.forEach(y=>y.disabled=true);b[T[ti][1]].classList.add('ok');if(k===T[ti][1])ts++;else x.classList.add('no');
+  w.textContent=T[ti][2];g2s.textContent='Điểm: '+ts+'/'+T.length;setTimeout(()=>{ti++;g2()},1800)})}
+g2();
+
+quiz(document.getElementById('g3'),[
+ {q:'Vì sao trước khi làm gì cũng cần có mục tiêu?',o:['Để có hướng đi và động lực rõ ràng','Để làm cho phức tạp hơn','Để người khác khen','Không cần thiết'],a:0,w:'Mục tiêu giúp ta có hướng đi, động lực và tiết kiệm thời gian.'},
+ {q:'"Ôn thi giữa kì ngày mai" thuộc nhóm nào?',o:['Quan trọng và khẩn cấp','Quan trọng nhưng không khẩn cấp','Không quan trọng nhưng khẩn cấp','Không quan trọng, không khẩn cấp'],a:0,w:'Thi vào ngày mai: vừa quan trọng, vừa khẩn cấp.'},
+ {q:'"Đọc sách, tập thể dục" thuộc nhóm nào?',o:['Quan trọng và khẩn cấp','Quan trọng nhưng không khẩn cấp','Không quan trọng nhưng khẩn cấp','Không quan trọng, không khẩn cấp'],a:1,w:'Rất có ích lâu dài nhưng không bị ép về thời hạn.'},
+ {q:'"Trả lời tin nhắn nhóm lớp" thuộc nhóm nào?',o:['Quan trọng và khẩn cấp','Quan trọng nhưng không khẩn cấp','Không quan trọng nhưng khẩn cấp','Không quan trọng, không khẩn cấp'],a:2,w:'Cần phản hồi sớm nhưng không ảnh hưởng lớn đến mục tiêu chính.'}
+]);
+</script>
+</body>
+</html>
